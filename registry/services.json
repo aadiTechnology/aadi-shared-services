@@ -9,7 +9,7 @@
       "usedBy": ["academics"], "credentials": ["speech provider key (held by the engine)"], "perTenantQuota": true, "documentation": "see the repository"
     },
     {
-      "key": "email", "name": "Email", "status": "planned", "sprint": 3,
+      "key": "email", "name": "Email", "status": "planned", "sprint": "later", "note": "Moved out of Employee Management Sprint 3 on 2026-12-13: leave decisions are in-app notices for now; needs an SMTP account from the owner.",
       "purpose": "Send transactional email (invitations, leave decisions, payslip notices) with templates.",
       "auth": "Identity service token, audience email, scope email:send",
       "usedBy": ["employees"], "credentials": ["SMTP host, user and password, or a provider API key"], "perTenantQuota": true, "documentation": "docs/email.md"
