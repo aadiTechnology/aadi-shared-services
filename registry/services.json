@@ -15,7 +15,7 @@
       "usedBy": ["employees"], "credentials": ["SMTP host, user and password, or a provider API key"], "perTenantQuota": true, "documentation": "docs/email.md"
     },
     {
-      "key": "document", "name": "Document", "status": "planned", "sprint": 4,
+      "key": "document", "name": "Document", "status": "planned", "sprint": "later", "note": "Moved out of Employee Management Sprint 4 on 2026-12-13: payslip PDFs are generated on demand and not stored; needs a Backblaze B2 account from the owner.",
       "purpose": "Store, generate and fetch documents (payslip PDFs, letters) per company, in object storage.",
       "auth": "Identity service token, audience document, scopes document:write document:read",
       "usedBy": ["employees"], "credentials": ["object storage key (Backblaze B2)"], "perTenantQuota": true, "documentation": "docs/document.md"
