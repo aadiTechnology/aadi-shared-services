@@ -1,0 +1,44 @@
+# Aadi shared services (Email + Document) for Coolify. Public: the API only. Its own PostgreSQL. Secrets come from Coolify's environment, never from git.
+services:
+  services-db:
+    image: postgres:16-alpine
+    environment:
+      - POSTGRES_USER=services
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+      - POSTGRES_DB=services
+    volumes:
+      - services_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U services -d services"]
+      interval: 5s
+      retries: 20
+    restart: unless-stopped
+  services-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      - SERVICE_FQDN_SERVICES_API_8000
+      - APP_ENV=production
+      - DATABASE_URL=postgresql://services:${DB_PASSWORD}@services-db:5432/services
+      - IDENTITY_ISSUER_URL=${IDENTITY_ISSUER_URL:-https://id.aadiprojecttracker.aaditechnology.com}
+      - IDENTITY_ISSUER_ALSO_ACCEPT=${IDENTITY_ISSUER_ALSO_ACCEPT:-}
+      - LINK_SECRET=${LINK_SECRET}
+      - EMAIL_BACKEND=${EMAIL_BACKEND:-smtp}
+      - SMTP_HOST=${SMTP_HOST:-}
+      - SMTP_PORT=${SMTP_PORT:-587}
+      - SMTP_USER=${SMTP_USER:-}
+      - SMTP_PASSWORD=${SMTP_PASSWORD:-}
+      - SMTP_FROM=${SMTP_FROM:-}
+      - SMTP_USE_TLS=${SMTP_USE_TLS:-true}
+      - EMAIL_DAILY_LIMIT=${EMAIL_DAILY_LIMIT:-500}
+      - STORAGE_PROVIDER=${STORAGE_PROVIDER:-backblaze}
+      - DMS_B2_KEY_ID=${DMS_B2_KEY_ID:-}
+      - DMS_B2_APP_KEY=${DMS_B2_APP_KEY:-}
+      - DMS_B2_BUCKET_NAME=${DMS_B2_BUCKET_NAME:-}
+    depends_on:
+      services-db:
+        condition: service_healthy
+    restart: unless-stopped
+volumes:
+  services_pgdata:

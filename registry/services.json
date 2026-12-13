@@ -3,34 +3,84 @@
   "note": "Search this file before building any service or integration. Status: planned | in_development | live | deprecated. Credentials are held by the service, configured by the platform super admin, and never reach a browser, an app or an npm package.",
   "services": [
     {
-      "key": "video-engine", "name": "Video Engine", "status": "live", "repository": "aadiTechnology/ScriptToVideo",
+      "key": "video-engine",
+      "name": "Video Engine",
+      "status": "live",
+      "repository": "aadiTechnology/ScriptToVideo",
       "purpose": "Turns an approved lesson or script into a narrated video.",
       "auth": "Identity service token, audience video-engine, scopes video:create video:read video:cancel",
-      "usedBy": ["academics"], "credentials": ["speech provider key (held by the engine)"], "perTenantQuota": true, "documentation": "see the repository"
+      "usedBy": [
+        "academics"
+      ],
+      "credentials": [
+        "speech provider key (held by the engine)"
+      ],
+      "perTenantQuota": true,
+      "documentation": "see the repository"
     },
     {
-      "key": "email", "name": "Email", "status": "planned", "sprint": "later", "note": "Moved out of Employee Management Sprint 3 on 2026-12-13: leave decisions are in-app notices for now; needs an SMTP account from the owner.",
+      "key": "email",
+      "name": "Email",
+      "status": "in_development",
+      "sprint": "built 2026-12-13",
+      "note": "Built in services/api; deploy needs Identity registration (docs/IDENTITY_SETUP.md). Employee Management calls it when EMAIL_SERVICE_URL is set.",
       "purpose": "Send transactional email (invitations, leave decisions, payslip notices) with templates.",
       "auth": "Identity service token, audience email, scope email:send",
-      "usedBy": ["employees"], "credentials": ["SMTP host, user and password, or a provider API key"], "perTenantQuota": true, "documentation": "docs/email.md"
+      "usedBy": [
+        "employees"
+      ],
+      "credentials": [
+        "SMTP host, user and password, or a provider API key"
+      ],
+      "perTenantQuota": true,
+      "documentation": "services/api/README.md"
     },
     {
-      "key": "document", "name": "Document", "status": "planned", "sprint": "later", "note": "Moved out of Employee Management Sprint 4 on 2026-12-13: payslip PDFs are generated on demand and not stored; needs a Backblaze B2 account from the owner.",
+      "key": "document",
+      "name": "Document",
+      "status": "in_development",
+      "sprint": "built 2026-12-13",
+      "note": "Built in services/api with Backblaze B2 (verified live); deploy needs Identity registration.",
       "purpose": "Store, generate and fetch documents (payslip PDFs, letters) per company, in object storage.",
       "auth": "Identity service token, audience document, scopes document:write document:read",
-      "usedBy": ["employees"], "credentials": ["object storage key (Backblaze B2)"], "perTenantQuota": true, "documentation": "docs/document.md"
+      "usedBy": [
+        "employees"
+      ],
+      "credentials": [
+        "object storage key (Backblaze B2)"
+      ],
+      "perTenantQuota": true,
+      "documentation": "services/api/README.md"
     },
     {
-      "key": "push", "name": "Mobile notification", "status": "planned", "sprint": "later", "note": "Employee Management Sprint 5 sends pushes itself through Expo (backend/app/push.py). Extract into this shared service when a second product needs push.",
+      "key": "push",
+      "name": "Mobile notification",
+      "status": "planned",
+      "sprint": "later",
+      "note": "Employee Management Sprint 5 sends pushes itself through Expo (backend/app/push.py). Extract into this shared service when a second product needs push.",
       "purpose": "Send push notifications to the Aadi mobile apps.",
       "auth": "Identity service token, audience push, scope push:send",
-      "usedBy": ["employees"], "credentials": ["Expo push access token / FCM and APNs keys"], "perTenantQuota": true, "documentation": "docs/push.md"
+      "usedBy": [
+        "employees"
+      ],
+      "credentials": [
+        "Expo push access token / FCM and APNs keys"
+      ],
+      "perTenantQuota": true,
+      "documentation": "docs/push.md"
     },
     {
-      "key": "llm", "name": "LLM", "status": "planned",
+      "key": "llm",
+      "name": "LLM",
+      "status": "planned",
       "purpose": "Call a language model for drafting and assistance, with usage metering.",
       "auth": "Identity service token, audience llm, scope llm:complete",
-      "usedBy": [], "credentials": ["provider API key"], "perTenantQuota": true, "documentation": "docs/llm.md"
+      "usedBy": [],
+      "credentials": [
+        "provider API key"
+      ],
+      "perTenantQuota": true,
+      "documentation": "docs/llm.md"
     }
   ]
 }

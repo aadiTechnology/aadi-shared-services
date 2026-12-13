@@ -1,0 +1,13 @@
+{
+ "kit": "aadi-platform-kit",
+ "version": "0.1.1",
+ "files": {
+  "__init__.py": "5d7791ea6a6684c97443b7ed54540bac34ec132300add352c2fe4fa401b8d08f",
+  "events.py": "c5a64ca6dfdac31a58962b3ebf641f1759dd456715f10c5e151864858945117e",
+  "identity_client.py": "ef4af46cd6b01a7da870d2f25d860e55ea3642a4c63fd5a068b54b201bd4c736",
+  "oidc.py": "e5cf93d74cb4723e1f0ac3b4055b532d1250f9721ba85dcd1ebf38e7ff56110d",
+  "standard.py": "2073cd0062a3334d60124238a2ade6cdfa2704950ddabfe373b5fc5d59c9ead4",
+  "tokens.py": "69d34352ecbc237427a85335c5fe6077f082afd3d30abb9b51dcd27174e263c9",
+  "vendoring.py": "b2ca263e33dfef234be742d14bfe60d9653a3d011ec41a0f5721e72a5a6f81b5"
+ }
+}
