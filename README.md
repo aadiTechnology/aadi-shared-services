@@ -6,9 +6,9 @@ provider credentials once, in a screen of the service; products call the service
 | Service | State | Sprint |
 |---|---|---|
 | Video Engine | live (repository `ScriptToVideo`) | done |
-| Email | planned | 3 |
-| Document | planned | 4 |
-| Mobile notification | planned | 5 |
+| Email | live (`services.aaditechnology.com`) | done |
+| Document | live (`services.aaditechnology.com`) | done |
+| Mobile notification | planned (Employee Management sends through Expo itself until a second product needs it) | later |
 | LLM | planned | not scheduled |
 
 `registry/services.json` is the list agents search while defining a feature. The rules every service follows are in `docs/SERVICE_STANDARD.md` (Aadi Service Standard v1).

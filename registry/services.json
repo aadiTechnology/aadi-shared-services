@@ -21,9 +21,9 @@
     {
       "key": "email",
       "name": "Email",
-      "status": "in_development",
-      "sprint": "built 2026-12-13",
-      "note": "Built in services/api; deploy needs Identity registration (docs/IDENTITY_SETUP.md). Employee Management calls it when EMAIL_SERVICE_URL is set.",
+      "status": "live",
+      "sprint": "live 2026-12-14",
+      "note": "Live at https://services.aaditechnology.com (services/api, one deployable). Registered in Identity; Employee Management uses it (service client employees-svc). Add your product by registering a service client with this audience.",
       "purpose": "Send transactional email (invitations, leave decisions, payslip notices) with templates.",
       "auth": "Identity service token, audience email, scope email:send",
       "usedBy": [
@@ -38,9 +38,9 @@
     {
       "key": "document",
       "name": "Document",
-      "status": "in_development",
-      "sprint": "built 2026-12-13",
-      "note": "Built in services/api with Backblaze B2 (verified live); deploy needs Identity registration.",
+      "status": "live",
+      "sprint": "live 2026-12-14",
+      "note": "Live at https://services.aaditechnology.com (services/api, one deployable). Registered in Identity; Employee Management uses it (service client employees-svc). Add your product by registering a service client with this audience.",
       "purpose": "Store, generate and fetch documents (payslip PDFs, letters) per company, in object storage.",
       "auth": "Identity service token, audience document, scopes document:write document:read",
       "usedBy": [
