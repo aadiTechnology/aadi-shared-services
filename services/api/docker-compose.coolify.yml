@@ -21,7 +21,7 @@ services:
       - SERVICE_FQDN_SERVICES_API_8000
       - APP_ENV=production
       - DATABASE_URL=postgresql://services:${DB_PASSWORD}@services-db:5432/services
-      - IDENTITY_ISSUER_URL=${IDENTITY_ISSUER_URL:-https://id.aadiprojecttracker.aaditechnology.com}
+      - IDENTITY_ISSUER_URL=${IDENTITY_ISSUER_URL:-https://login.aaditechnology.com}
       - IDENTITY_ISSUER_ALSO_ACCEPT=${IDENTITY_ISSUER_ALSO_ACCEPT:-}
       - LINK_SECRET=${LINK_SECRET}
       - EMAIL_BACKEND=${EMAIL_BACKEND:-smtp}
